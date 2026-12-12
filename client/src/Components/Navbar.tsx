@@ -14,7 +14,7 @@ export default function Navbar() {
 
   if (!user) return null;
 
-  const isOfficer = user.role === 'official' || user.role === 'admin';
+  const isOfficer = (user.role === 'official' && user.isVerified) || user.role === 'admin';
   const isAdmin = user.role === 'admin';
 
   const navItems = [

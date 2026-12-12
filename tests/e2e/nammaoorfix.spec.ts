@@ -281,6 +281,12 @@ async function mockApi(page: Page) {
   });
 }
 
+async function signIn(page: Page, email: string) {
+  await page.getByPlaceholder('Email address').fill(email);
+  await page.getByPlaceholder('Password').fill('mock-password');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+}
+
 test.describe('NammaOorFix E2E Flows & Role-Based Access', () => {
   test('redirects unauthenticated users to login', async ({ page }) => {
     await page.goto('/official-view');
@@ -294,8 +300,7 @@ test.describe('NammaOorFix E2E Flows & Role-Based Access', () => {
 
     // 1. Citizen login
     await page.goto('/login');
-    await page.getByRole('button', { name: /Citizen User/i }).click();
-    await page.getByRole('button', { name: 'Sign in' }).click();
+    await signIn(page, CITIZEN_USER.email);
     await expect(page).toHaveURL(/\/user-view$/);
     await expect(page.getByRole('link', { name: 'Report Issue' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Officer Dashboard' })).toHaveCount(0);
@@ -311,8 +316,7 @@ test.describe('NammaOorFix E2E Flows & Role-Based Access', () => {
     await expect(page).toHaveURL(/\/login$/);
 
     // 2. Officer login
-    await page.getByRole('button', { name: /EB Support Officer/i }).click();
-    await page.getByRole('button', { name: 'Sign in' }).click();
+    await signIn(page, OFFICER_USER.email);
     await expect(page).toHaveURL(/\/official-view$/);
     await expect(page.getByRole('link', { name: 'Officer Dashboard' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Admin Dashboard' })).toHaveCount(0);
@@ -324,8 +328,7 @@ test.describe('NammaOorFix E2E Flows & Role-Based Access', () => {
     await page.getByRole('button', { name: 'Logout' }).click();
 
     // 3. Admin login
-    await page.getByRole('button', { name: /System Admin/i }).click();
-    await page.getByRole('button', { name: 'Sign in' }).click();
+    await signIn(page, ADMIN_USER.email);
     await expect(page).toHaveURL(/\/admin\/dashboard$/);
     await expect(page.getByRole('link', { name: 'Admin Dashboard' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Officer Dashboard' })).toBeVisible();
@@ -335,8 +338,7 @@ test.describe('NammaOorFix E2E Flows & Role-Based Access', () => {
     await mockApi(page);
 
     await page.goto('/login');
-    await page.getByRole('button', { name: /Citizen User/i }).click();
-    await page.getByRole('button', { name: 'Sign in' }).click();
+    await signIn(page, CITIZEN_USER.email);
     await expect(page).toHaveURL(/\/user-view$/);
 
     await page.getByRole('link', { name: 'Report Issue' }).click();
@@ -375,8 +377,7 @@ test.describe('NammaOorFix E2E Flows & Role-Based Access', () => {
     await mockApi(page);
 
     await page.goto('/login');
-    await page.getByRole('button', { name: /EB Support Officer/i }).click();
-    await page.getByRole('button', { name: 'Sign in' }).click();
+    await signIn(page, OFFICER_USER.email);
     await expect(page).toHaveURL(/\/official-view$/);
 
     await expect(page.getByText('Geospatial Hotspot Clustering Map (K-Means)')).toBeVisible();

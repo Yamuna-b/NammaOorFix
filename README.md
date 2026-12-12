@@ -93,10 +93,11 @@ Copy the example files before running locally:
    npm install --prefix client
    ```
 
-2. **Seed Madurai wards, demo accounts, and sample issues**
+2. **Seed local demo data** (requires the three `DEMO_*_PASSWORD` values in `server/.env`)
    ```bash
-   node server/seed_comprehensive.js
+   node server/seed_comprehensive.js --confirm-destructive
    ```
+   This deletes all Ward, Issue, and User records in the configured database before seeding. Use only with disposable development data; the script refuses to run when `NODE_ENV=production`.
 
 3. **Run backend and frontend locally**
    ```bash
@@ -163,17 +164,8 @@ Copy the example files before running locally:
 1. Push the repository to GitHub (`Yamuna-b/NammaOorFix`).
 2. Import the project in **Vercel** (`vercel.json` builds `client/dist` via `npm run build` and routes API requests to `api/index.js`).
 3. Set `MONGODB_URI`, `JWT_SECRET`, and `NODE_ENV=production` in **Vercel Project Settings → Environment Variables**.
-4. Deploy to production (`https://nammaoorfix.vercel.app`).
+4. In MongoDB Atlas → Network Access, allow connections from the Vercel deployment. Vercel serverless functions do not have a fixed outbound IP by default; use an appropriate static egress setup or a broad allowlist for a throwaway demo cluster. Keep production data on a restricted network.
+5. Deploy to production (`https://nammaoorfix.vercel.app`). Demo users are not created in production automatically; create and verify production accounts through a secure admin process.
 
 *(Alternative single-server Node deployment configs `railpack.json` and `start.sh` are also included for Railway/Render.)*
-
 ---
-
-## Default Test Credentials
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Citizen User | `anya@example.com` | `Password123` |
-| EB Support Officer | `eb@nammaoorfix.gov.in` | `Password123` |
-| Madurai Corp Officer | `corp@nammaoorfix.gov.in` | `Password123` |
-| System Admin | `admin@nammaoorfix.gov.in` | `Admin123` |

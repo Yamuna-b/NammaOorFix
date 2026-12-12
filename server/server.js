@@ -14,6 +14,10 @@ const Ward = require('./models/Ward');
 
 const app = express();
 const isProduction = process.env.NODE_ENV === 'production';
+const JWT_SECRET = process.env.JWT_SECRET || (isProduction ? '' : 'local-development-only-secret');
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET must be configured in production.');
+}
 const clientDir = isProduction
   ? path.join(__dirname, '../client/dist')
   : path.join(__dirname, '../client');
@@ -35,7 +39,7 @@ const upload = multer({
   },
 });
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/nammaoorfix';
+const MONGODB_URI = process.env.MONGODB_URI || (isProduction ? '' : 'mongodb://localhost:27017/nammaoorfix');
 let cachedDbPromise = null;
 let wardsSeeded = false;
 
@@ -87,6 +91,9 @@ async function ensureWardsSeeded() {
 }
 
 async function connectDB() {
+  if (!MONGODB_URI) {
+    throw new Error('MONGODB_URI must be configured in production.');
+  }
   if (mongoose.connection.readyState === 1) {
     return mongoose.connection;
   }
@@ -111,12 +118,16 @@ if (require.main === module) {
 }
 
 // Health check
-app.get('/health', (_req, res) => {
-  res.status(200).json({ status: 'ok', service: 'nammaoorfix' });
-});
-app.get('/api/health', (_req, res) => {
-  res.status(200).json({ status: 'ok', service: 'nammaoorfix' });
-});
+const healthCheck = async (_req, res) => {
+  try {
+    await connectDB();
+    res.status(200).json({ status: 'ok', service: 'nammaoorfix', database: 'connected' });
+  } catch {
+    res.status(503).json({ status: 'error', service: 'nammaoorfix', database: 'unavailable' });
+  }
+};
+app.get('/health', healthCheck);
+app.get('/api/health', healthCheck);
 
 // Ensure DB connection before API routes
 app.use(async (req, res, next) => {
@@ -193,7 +204,7 @@ function extractImages(req) {
 }
 
 function signToken(id) {
-  return jwt.sign({ id }, process.env.JWT_SECRET || 'fallback_secret', {
+  return jwt.sign({ id }, JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN || '90d',
   });
 }
@@ -211,7 +222,7 @@ const protect = async (req, res, next) => {
         message: 'You are not logged in. Please log in to get access.',
       });
     }
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
+    const decoded = jwt.verify(token, JWT_SECRET);
     const currentUser = await User.findById(decoded.id);
     if (!currentUser) {
       return res.status(401).json({

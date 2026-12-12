@@ -32,5 +32,9 @@ export default function ProtectedRoute({
     return <Navigate to={getDefaultRouteForRole(user)} replace />;
   }
 
+  if (user.role === 'official' && !user.isVerified) {
+    return <Navigate to="/login" replace />;
+  }
+
   return <>{children}</>;
 }

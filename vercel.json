@@ -11,7 +11,6 @@
     { "source": "/wards", "destination": "/api/index" },
     { "source": "/wards/(.*)", "destination": "/api/index" },
     { "source": "/admin/users(.*)", "destination": "/api/index" },
-    { "source": "/admin/bootstrap", "destination": "/api/index" },
     { "source": "/admin/issues/(.*)", "destination": "/api/index" },
     { "source": "/admin/wards/(.*)", "destination": "/api/index" },
     { "source": "/user/(.*)", "destination": "/api/index" },

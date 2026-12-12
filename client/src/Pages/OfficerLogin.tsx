@@ -19,7 +19,7 @@ export default function OfficerLogin() {
     try {
       const response = await api.post('/auth/login', formData);
       const loggedUser: User = response.data.data.user;
-      if (loggedUser.role === 'official' || loggedUser.role === 'admin') {
+      if (loggedUser.role === 'admin' || (loggedUser.role === 'official' && loggedUser.isVerified)) {
         login(loggedUser, response.data.token);
         navigate('/official-view');
       } else {

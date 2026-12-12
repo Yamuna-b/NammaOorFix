@@ -5,20 +5,6 @@ import { useAuth, getDefaultRouteForRole } from '../context/AuthContext';
 import { api } from '../services/api';
 import type { User } from '../types';
 
-interface DemoAccount {
-  label: string;
-  email: string;
-  password: string;
-  bg: string;
-}
-
-const DEMO_ACCOUNTS: DemoAccount[] = [
-  { label: 'Citizen User', email: 'anya@example.com', password: 'Password123', bg: 'bg-green-500/20 hover:bg-green-500/30' },
-  { label: 'EB Support Officer', email: 'eb@nammaoorfix.gov.in', password: 'Password123', bg: 'bg-blue-500/20 hover:bg-blue-500/30' },
-  { label: 'Madurai Corp Officer', email: 'corp@nammaoorfix.gov.in', password: 'Password123', bg: 'bg-amber-500/20 hover:bg-amber-500/30' },
-  { label: 'System Admin', email: 'admin@nammaoorfix.gov.in', password: 'Admin123', bg: 'bg-purple-500/20 hover:bg-purple-500/30' },
-];
-
 export default function Login() {
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
@@ -26,11 +12,6 @@ export default function Login() {
 
   const { login } = useAuth();
   const navigate = useNavigate();
-
-  const handleDemoClick = (email: string, password: string) => {
-    setFormData({ email, password });
-    if (error) setError('');
-  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -116,25 +97,6 @@ export default function Login() {
             </Link>
           </p>
 
-          <div className="mt-4 pt-3 border-t border-white/20 text-xs text-white bg-black/20 rounded-lg p-3 space-y-2">
-            <p className="font-semibold text-yellow-200 uppercase tracking-wider text-[10px] text-center">
-              Quick Demo Logins
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              {DEMO_ACCOUNTS.map((account) => (
-                <button
-                  key={account.email}
-                  type="button"
-                  onClick={() => handleDemoClick(account.email, account.password)}
-                  className={`p-2 rounded text-left border border-white/15 transition cursor-pointer text-white flex flex-col justify-between ${account.bg}`}
-                >
-                  <span className="font-semibold text-[11px] text-yellow-100">{account.label}</span>
-                  <span className="text-[10px] opacity-80 truncate">{account.email}</span>
-                </button>
-              ))}
-            </div>
-            <p className="text-[10px] text-center text-white/70">Click a role card to autofill credentials</p>
-          </div>
         </form>
       </div>
     </div>

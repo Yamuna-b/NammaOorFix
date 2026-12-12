@@ -2,7 +2,6 @@
 const mongoose = require('mongoose');
 const fs = require('fs');
 const path = require('path');
-const bcrypt = require('bcryptjs');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 // Import models
@@ -14,6 +13,21 @@ const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/nammaoorf
 
 async function seedDB() {
   try {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Refusing to seed a production database. Use a dedicated migration instead.');
+    }
+    if (!process.argv.includes('--confirm-destructive')) {
+      throw new Error('This script clears all Ward, Issue, and User records. Re-run with --confirm-destructive only against disposable development data.');
+    }
+    const requiredDemoPasswords = [
+      process.env.DEMO_CITIZEN_PASSWORD,
+      process.env.DEMO_OFFICER_PASSWORD,
+      process.env.DEMO_ADMIN_PASSWORD,
+    ];
+    if (requiredDemoPasswords.some((password) => !password)) {
+      throw new Error('Set DEMO_CITIZEN_PASSWORD, DEMO_OFFICER_PASSWORD, and DEMO_ADMIN_PASSWORD in server/.env before seeding.');
+    }
+
     console.log('Connecting to MongoDB...');
     await mongoose.connect(mongoURI, {
       useNewUrlParser: true,
@@ -99,14 +113,14 @@ async function seedDB() {
     // 3. Create Users
     console.log('Seeding users...');
     const usersToCreate = [
-      { username: 'anya', email: 'anya@example.com', password: 'Password123', name: 'Anya B.', role: 'user' },
-      { username: 'yamuna', email: 'yamuna@example.com', password: 'Password123', name: 'Yamuna M.', role: 'user' },
-      { username: 'karthik', email: 'karthik@example.com', password: 'Password123', name: 'Karthik Raja', role: 'user' },
-      { username: 'eb_official', email: 'eb@nammaoorfix.gov.in', password: 'Password123', name: 'EB Support Officer', role: 'official', department: 'EB', isVerified: true },
-      { username: 'mc_official', email: 'corp@nammaoorfix.gov.in', password: 'Password123', name: 'Madurai Corp Commissioner', role: 'official', department: 'Madurai Corp', isVerified: true },
-      { username: 'water_official', email: 'water@nammaoorfix.gov.in', password: 'Password123', name: 'Metro Water Engineer', role: 'official', department: 'Water Supply', isVerified: true },
-      { username: 'health_official', email: 'health@nammaoorfix.gov.in', password: 'Password123', name: 'Public Health Inspector', role: 'official', department: 'Health', isVerified: true },
-      { username: 'admin', email: 'admin@nammaoorfix.gov.in', password: 'Admin123', name: 'System Admin', role: 'admin', isVerified: true }
+      { username: 'anya', email: 'anya@example.com', password: process.env.DEMO_CITIZEN_PASSWORD, name: 'Anya B.', role: 'user' },
+      { username: 'yamuna', email: 'yamuna@example.com', password: process.env.DEMO_CITIZEN_PASSWORD, name: 'Yamuna M.', role: 'user' },
+      { username: 'karthik', email: 'karthik@example.com', password: process.env.DEMO_CITIZEN_PASSWORD, name: 'Karthik Raja', role: 'user' },
+      { username: 'eb_official', email: 'eb@nammaoorfix.gov.in', password: process.env.DEMO_OFFICER_PASSWORD, name: 'EB Support Officer', role: 'official', department: 'EB', isVerified: true },
+      { username: 'mc_official', email: 'corp@nammaoorfix.gov.in', password: process.env.DEMO_OFFICER_PASSWORD, name: 'Madurai Corp Commissioner', role: 'official', department: 'Madurai Corp', isVerified: true },
+      { username: 'water_official', email: 'water@nammaoorfix.gov.in', password: process.env.DEMO_OFFICER_PASSWORD, name: 'Metro Water Engineer', role: 'official', department: 'Water Supply', isVerified: true },
+      { username: 'health_official', email: 'health@nammaoorfix.gov.in', password: process.env.DEMO_OFFICER_PASSWORD, name: 'Public Health Inspector', role: 'official', department: 'Health', isVerified: true },
+      { username: 'admin', email: 'admin@nammaoorfix.gov.in', password: process.env.DEMO_ADMIN_PASSWORD, name: 'System Admin', role: 'admin', isVerified: true }
     ];
 
     const createdUsers = [];
