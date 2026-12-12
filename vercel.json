@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm install --prefix server && npm install --prefix client --include=dev && npm run build --prefix client",
+  "outputDirectory": "client/dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/auth/(.*)", "destination": "/api/index" },
+    { "source": "/issues", "destination": "/api/index" },
+    { "source": "/issues/(.*)", "destination": "/api/index" },
+    { "source": "/feed/(.*)", "destination": "/api/index" },
+    { "source": "/wards", "destination": "/api/index" },
+    { "source": "/wards/(.*)", "destination": "/api/index" },
+    { "source": "/admin/users(.*)", "destination": "/api/index" },
+    { "source": "/admin/bootstrap", "destination": "/api/index" },
+    { "source": "/admin/issues/(.*)", "destination": "/api/index" },
+    { "source": "/admin/wards/(.*)", "destination": "/api/index" },
+    { "source": "/user/(.*)", "destination": "/api/index" },
+    { "source": "/health", "destination": "/api/index" },
+    { "source": "/((?!assets/|.*\\..*).*)", "destination": "/index.html" }
+  ]
+}
