@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../services/api';
+import { cachedGet } from '../services/queryCache';
 import {
   formatDate,
   PRIORITY_COLORS,
@@ -27,7 +27,7 @@ export default function MyIssues() {
         });
         if (filter !== 'all') queryParams.append('status', filter);
 
-        const response = await api.get(`/api/complaints/my?${queryParams}`);
+        const response = await cachedGet(`/api/complaints/my?${queryParams}`);
         if (response.data.success) {
           setIssues(response.data.data.issues);
           setPagination(response.data.data.pagination);

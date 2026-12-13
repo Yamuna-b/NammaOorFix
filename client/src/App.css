@@ -1,5 +1,47 @@
 #root {
-  max-width: 100vw;
+  min-height: 100vh;
+  width: 100%;
   margin: 0;
   padding: 0;
+}
+
+.min-h-screen.bg-gray-100,
+.min-h-screen.bg-gray-50 { background-color: #f6f8fb; }
+
+.bg-white.rounded-xl.shadow-sm,
+.bg-white.rounded-lg.shadow-sm {
+  box-shadow: 0 2px 12px rgba(15, 23, 42, .045);
+  border-color: #e5eaf1;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  min-height: 2.625rem;
+  border-color: #d7dee8;
+  border-radius: .65rem;
+  color: #172033;
+  background-color: #fff;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+input::placeholder,
+textarea::placeholder { color: #8a94a6; }
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, .12);
+  outline: none;
+}
+
+button { transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease; }
+button:active:not(:disabled) { transform: translateY(1px); }
+
+.leaflet-container { font-family: inherit; }
+
+@media (max-width: 640px) {
+  .min-h-screen.bg-gray-100,
+  .min-h-screen.bg-gray-50 { padding-top: 1rem; padding-bottom: 1.5rem; }
 }

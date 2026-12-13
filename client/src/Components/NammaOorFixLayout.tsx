@@ -4,7 +4,7 @@ import TrendingSidebar, { type TrendingItem } from './TrendingSidebar';
 import MainContent from './MainContent';
 import Footer from './Footer';
 import ViewToggle from './ViewToggle';
-import { api } from '../services/api';
+import { cachedGet } from '../services/queryCache';
 import type { Issue } from '../types';
 
 export default function NammaOorFixLayout() {
@@ -16,7 +16,7 @@ export default function NammaOorFixLayout() {
     const fetchIssuesData = async () => {
       try {
         setLoading(true);
-        const response = await api.get('/api/complaints?limit=20');
+        const response = await cachedGet('/api/complaints?limit=20');
         if (response.data.success) {
           const allIssues: Issue[] = response.data.data.issues || [];
           setIssues(allIssues);

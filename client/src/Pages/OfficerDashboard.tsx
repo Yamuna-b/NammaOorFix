@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
+import { cachedGet } from '../services/queryCache';
 import { useAuth } from '../context/AuthContext';
 import HotspotMap from '../Components/HotspotMap';
 import StatusUpdateModal from '../Components/StatusUpdateModal';
@@ -48,8 +49,8 @@ export default function OfficerDashboard() {
       if (filters.search) clusterParams.append('search', filters.search);
 
       const [issuesRes, clusterRes] = await Promise.all([
-        api.get(`/api/complaints?${params}`),
-        api.get(`/issues/clustered?${clusterParams}`),
+        cachedGet(`/api/complaints?${params}`),
+        cachedGet(`/issues/clustered?${clusterParams}`),
       ]);
 
       if (issuesRes.data.success) {
@@ -124,19 +125,19 @@ export default function OfficerDashboard() {
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
-            <div className="text-2xl font-bold text-gray-900">{issues.length}</div>
+              <div className="text-2xl font-bold text-gray-900">{loading ? '—' : issues.length}</div>
             <div className="text-xs text-gray-500">Filtered Issues</div>
           </div>
           <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
-            <div className="text-2xl font-bold text-orange-600">{openCount}</div>
+              <div className="text-2xl font-bold text-orange-600">{loading ? '—' : openCount}</div>
             <div className="text-xs text-gray-500">Open Backlog</div>
           </div>
           <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
-            <div className="text-2xl font-bold text-red-600">{urgentCount}</div>
+              <div className="text-2xl font-bold text-red-600">{loading ? '—' : urgentCount}</div>
             <div className="text-xs text-gray-500">Urgent Priority</div>
           </div>
           <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
-            <div className="text-2xl font-bold text-green-600">{resolvedCount}</div>
+              <div className="text-2xl font-bold text-green-600">{loading ? '—' : resolvedCount}</div>
             <div className="text-xs text-gray-500">Resolved</div>
           </div>
         </div>

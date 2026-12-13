@@ -159,10 +159,10 @@ const SEVERITY_WEIGHT = { red: 4, yellow: 3, orange: 2, blue: 1 };
 
 function inferDepartment(category = '') {
   const c = category.toLowerCase();
-  if (c.includes('light') || c.includes('signal') || c.includes('electric')) return 'EB';
-  if (c.includes('water') || c.includes('sewer') || c.includes('drain')) return 'Water Supply';
+  if (c.includes('power') || c.includes('outage') || c.includes('electric')) return 'EB';
+  if (c.includes('water') || c.includes('sewer')) return 'Water Supply';
   if (c.includes('garbage') || c.includes('dump') || c.includes('sanit') || c.includes('health')) return 'Health';
-  if (c.includes('road') || c.includes('pothole')) return 'PWD';
+  if (c.includes('road') || c.includes('pothole') || c.includes('footpath') || c.includes('light') || c.includes('signal') || c.includes('drain')) return 'Madurai Corp';
   return 'Madurai Corp';
 }
 

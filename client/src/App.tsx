@@ -113,7 +113,7 @@ function AppRoutes() {
           <Route
             path="/official-view"
             element={
-              <ProtectedRoute allowedRoles={['official', 'admin']}>
+              <ProtectedRoute allowedRoles={['official']}>
                 <OfficerDashboard />
               </ProtectedRoute>
             }

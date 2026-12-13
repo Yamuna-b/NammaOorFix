@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
+import { cachedGet } from '../services/queryCache';
 import HotspotMap from '../Components/HotspotMap';
 import StatusUpdateModal from '../Components/StatusUpdateModal';
 import {
@@ -48,9 +49,9 @@ export default function AdminDashboard() {
       if (filters.search) clusterParams.append('search', filters.search);
 
       const [issuesRes, clustersRes, usersRes] = await Promise.all([
-        api.get(`/api/complaints?${params}`),
-        api.get(`/issues/clustered?${clusterParams}`),
-        api.get('/admin/users'),
+        cachedGet(`/api/complaints?${params}`),
+        cachedGet(`/issues/clustered?${clusterParams}`),
+        cachedGet('/admin/users'),
       ]);
 
       if (issuesRes.data.success) setIssues(issuesRes.data.data.issues || []);
@@ -109,7 +110,7 @@ export default function AdminDashboard() {
                 activeTab === 'users' ? 'bg-red-600 text-white' : 'bg-white border border-gray-300 text-gray-700'
               }`}
             >
-              Users & Officers ({users.length})
+              Users & Officers ({loading ? '…' : users.length})
             </button>
           </div>
         </div>
@@ -122,19 +123,19 @@ export default function AdminDashboard() {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
-            <div className="text-2xl font-bold text-gray-900">{issues.length}</div>
+            <div className="text-2xl font-bold text-gray-900">{loading ? '—' : issues.length}</div>
             <div className="text-xs text-gray-500">Total Issues</div>
           </div>
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
-            <div className="text-2xl font-bold text-orange-600">{openIssues}</div>
+            <div className="text-2xl font-bold text-orange-600">{loading ? '—' : openIssues}</div>
             <div className="text-xs text-gray-500">Open Issues</div>
           </div>
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
-            <div className="text-2xl font-bold text-green-600">{resolvedIssues}</div>
+            <div className="text-2xl font-bold text-green-600">{loading ? '—' : resolvedIssues}</div>
             <div className="text-xs text-gray-500">Resolved Issues</div>
           </div>
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
-            <div className="text-2xl font-bold text-purple-600">{users.length}</div>
+            <div className="text-2xl font-bold text-purple-600">{loading ? '—' : users.length}</div>
             <div className="text-xs text-gray-500">Total Users</div>
           </div>
         </div>
@@ -199,7 +200,7 @@ export default function AdminDashboard() {
                       mapMode === 'clusters' ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700'
                     }`}
                   >
-                    Clusters ({clusters.length})
+                    Clusters ({loading ? '…' : clusters.length})
                   </button>
                   <button
                     type="button"
@@ -208,7 +209,7 @@ export default function AdminDashboard() {
                       mapMode === 'markers' ? 'bg-red-600 text-white' : 'bg-gray-100 text-gray-700'
                     }`}
                   >
-                    Markers ({issues.length})
+                    Markers ({loading ? '…' : issues.length})
                   </button>
                 </div>
               </div>

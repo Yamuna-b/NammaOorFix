@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
+import { cachedGet } from '../services/queryCache';
 import {
   CATEGORIES,
   formatDate,
@@ -36,7 +37,7 @@ export default function PublicFeed() {
       if (filters.category) queryParams.append('category', filters.category);
       if (filters.wardNumber) queryParams.append('wardNumber', filters.wardNumber);
 
-      const response = await api.get(`/api/complaints?${queryParams}`);
+      const response = await cachedGet(`/api/complaints?${queryParams}`);
       if (response.data.success) {
         setIssues(response.data.data.issues);
         setPagination(response.data.data.pagination);
@@ -55,8 +56,7 @@ export default function PublicFeed() {
   }, [fetchIssues]);
 
   useEffect(() => {
-    api
-      .get('/wards')
+    cachedGet('/wards')
       .then((res) => {
         if (res.data?.data?.wards) setWards(res.data.data.wards);
       })
@@ -168,9 +168,13 @@ export default function PublicFeed() {
             </div>
           </div>
 
-          <p className="mb-4 text-sm text-gray-600">
-            Showing {issues.length} of {pagination.total} issues
-          </p>
+          {loading && issues.length === 0 ? (
+            <p className="mb-4 text-sm text-gray-500" role="status">Loading issue reports…</p>
+          ) : (
+            <p className="mb-4 text-sm text-gray-600">
+              {loading ? 'Updating results… ' : ''}Showing {issues.length} of {pagination.total} issues
+            </p>
+          )}
 
           {loading && issues.length === 0 ? (
             <div className="text-center py-12 text-gray-500">Loading public feed...</div>

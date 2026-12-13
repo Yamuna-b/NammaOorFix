@@ -2,10 +2,14 @@ import type { Department, IssuePriority, IssueSeverity, IssueStatus } from '../t
 
 export const CATEGORIES: string[] = [
   'Road Damage',
+  'Footpath',
   'Street Light',
+  'Power Outage',
   'Garbage Collection',
   'Water Supply',
+  'Water Leakage',
   'Sewerage',
+  'Drainage',
   'Public Safety',
   'Noise Pollution',
   'Illegal Dumping',

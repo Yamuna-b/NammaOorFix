@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import { api } from '../services/api';
+import { cachedGet } from '../services/queryCache';
 import { useAuth } from '../context/AuthContext';
 import { ensureLeafletIcons } from '../utils/leafletSetup';
 import {
@@ -36,7 +37,7 @@ export default function IssueDetail() {
     if (!id) return;
     try {
       setLoading(true);
-      const response = await api.get(`/api/complaints/${id}`);
+      const response = await cachedGet(`/api/complaints/${id}`);
       if (response.data.success) {
         const loaded: Issue = response.data.data.issue;
         setIssue(loaded);

@@ -22,6 +22,8 @@ export default function IssueCard({ issue, isLocal = false }: IssueCardProps) {
   const [downvotes, setDownvotes] = useState(issue.downvotes?.length || 0);
   const [comment, setComment] = useState('');
   const [comments, setComments] = useState(issue.comments || []);
+  const [commentError, setCommentError] = useState('');
+  const [commentPosting, setCommentPosting] = useState(false);
   const [acknowledged, setAcknowledged] = useState(Boolean(issue.acknowledged));
   const [status, setStatus] = useState(issue.status);
 
@@ -49,13 +51,18 @@ export default function IssueCard({ issue, isLocal = false }: IssueCardProps) {
   };
 
   const handleComment = async () => {
-    if (!comment.trim()) return;
+    if (!comment.trim() || commentPosting) return;
     try {
-      const res = await api.post(`/issues/${issue._id}/comment`, { text: comment.trim() });
+      setCommentPosting(true);
+      setCommentError('');
+      const res = await api.post(`/api/complaints/${issue._id}/comments`, { text: comment.trim() });
       setComments([...comments, res.data.data.comment]);
       setComment('');
     } catch (err) {
       console.error('Comment error:', err);
+      setCommentError('Could not post your comment. Please try again.');
+    } finally {
+      setCommentPosting(false);
     }
   };
 
@@ -150,16 +157,20 @@ export default function IssueCard({ issue, isLocal = false }: IssueCardProps) {
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="Write a comment..."
-              className="flex-1 border border-gray-200 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-red-400"
+              aria-label="Write a comment"
+              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void handleComment(); } }}
+              className="min-w-0 flex-1 border border-gray-200 rounded-lg px-2.5 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
             />
             <button
               type="button"
               onClick={handleComment}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer"
+              disabled={!comment.trim() || commentPosting}
+              className="shrink-0 bg-slate-900 hover:bg-slate-700 text-white px-4 py-1 rounded-lg text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
-              Send
+              {commentPosting ? 'Posting…' : 'Send'}
             </button>
           </div>
+          {commentError && <p role="alert" className="mb-2 text-xs text-red-600">{commentError}</p>}
           {comments.length > 0 && (
             <ul className="space-y-1 text-xs max-h-20 overflow-y-auto text-gray-700">
               {comments.slice(-3).map((c, i) => (
