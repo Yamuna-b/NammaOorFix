@@ -282,8 +282,8 @@ async function mockApi(page: Page) {
 }
 
 async function signIn(page: Page, email: string) {
-  await page.getByPlaceholder('Email address').fill(email);
-  await page.getByPlaceholder('Password').fill('mock-password');
+  await page.getByLabel('Email address').fill(email);
+  await page.getByLabel('Password').fill('mock-password');
   await page.getByRole('button', { name: 'Sign in' }).click();
 }
 
@@ -311,6 +311,7 @@ test.describe('NammaOorFix E2E Flows & Role-Based Access', () => {
     await expect(page).toHaveURL(/\/user-view$/);
     await page.goto('/admin/dashboard');
     await expect(page).toHaveURL(/\/user-view$/);
+    await expect(page.getByText('Local Issues Feed')).toBeVisible();
 
     await page.getByRole('button', { name: 'Logout' }).click();
     await expect(page).toHaveURL(/\/login$/);
@@ -331,7 +332,7 @@ test.describe('NammaOorFix E2E Flows & Role-Based Access', () => {
     await signIn(page, ADMIN_USER.email);
     await expect(page).toHaveURL(/\/admin\/dashboard$/);
     await expect(page.getByRole('link', { name: 'Admin Dashboard' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Officer Dashboard' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Officer Dashboard' })).toHaveCount(0);
   });
 
   test('citizen can report an issue with map pin, image upload, track status, upvote, and comment', async ({ page }) => {

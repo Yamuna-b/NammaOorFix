@@ -3,10 +3,10 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, useAuth, getDefaultRouteForRole } from './context/AuthContext';
 import Navbar from './Components/Navbar';
 import ProtectedRoute from './Components/ProtectedRoute';
+import Login from './Pages/Login';
 import './App.css';
 
-// Lazy-load pages for fast initial load
-const Login = lazy(() => import('./Pages/Login'));
+// Lazy-load secondary pages for fast initial load
 const Register = lazy(() => import('./Pages/Register'));
 const AdminLogin = lazy(() => import('./Pages/AdminLogin'));
 const OfficerLogin = lazy(() => import('./Pages/OfficerLogin'));

@@ -15,13 +15,13 @@ interface DemoAccount {
 }
 
 const DEMO_ACCOUNTS: DemoAccount[] = [
-  { label: 'Citizen', department: 'Report and track issues', email: 'anya@example.com', password: 'Password123', accent: 'bg-emerald-50 text-emerald-700 border-emerald-200', initials: 'C' },
-  { label: 'EB Officer', department: 'Electricity', email: 'eb@nammaoorfix.gov.in', password: 'Password123', accent: 'bg-blue-50 text-blue-700 border-blue-200', initials: 'EB' },
-  { label: 'Corporation Officer', department: 'Madurai Corporation', email: 'corp@nammaoorfix.gov.in', password: 'Password123', accent: 'bg-amber-50 text-amber-700 border-amber-200', initials: 'MC' },
-  { label: 'PWD Officer', department: 'Roads & Highways', email: 'pwd@nammaoorfix.gov.in', password: 'Password123', accent: 'bg-orange-50 text-orange-700 border-orange-200', initials: 'PWD' },
-  { label: 'Water Officer', department: 'Water Supply', email: 'water@nammaoorfix.gov.in', password: 'Password123', accent: 'bg-cyan-50 text-cyan-700 border-cyan-200', initials: 'WS' },
-  { label: 'Health Officer', department: 'Public Health', email: 'health@nammaoorfix.gov.in', password: 'Password123', accent: 'bg-rose-50 text-rose-700 border-rose-200', initials: 'H' },
-  { label: 'System Admin', department: 'Platform administration', email: 'admin@nammaoorfix.gov.in', password: 'Admin123', accent: 'bg-violet-50 text-violet-700 border-violet-200', initials: 'A' },
+  { label: 'Citizen', department: 'Report and track issues', email: 'anya@example.com', password: 'Password123', accent: 'bg-emerald-50 text-emerald-900 border-emerald-200', initials: 'C' },
+  { label: 'EB Officer', department: 'Electricity', email: 'eb@nammaoorfix.gov.in', password: 'Password123', accent: 'bg-blue-50 text-blue-900 border-blue-200', initials: 'EB' },
+  { label: 'Corporation Officer', department: 'Madurai Corporation', email: 'corp@nammaoorfix.gov.in', password: 'Password123', accent: 'bg-amber-50 text-amber-900 border-amber-200', initials: 'MC' },
+  { label: 'PWD Officer', department: 'Roads & Highways', email: 'pwd@nammaoorfix.gov.in', password: 'Password123', accent: 'bg-orange-50 text-orange-900 border-orange-200', initials: 'PWD' },
+  { label: 'Water Officer', department: 'Water Supply', email: 'water@nammaoorfix.gov.in', password: 'Password123', accent: 'bg-cyan-50 text-cyan-900 border-cyan-200', initials: 'WS' },
+  { label: 'Health Officer', department: 'Public Health', email: 'health@nammaoorfix.gov.in', password: 'Password123', accent: 'bg-rose-50 text-rose-900 border-rose-200', initials: 'H' },
+  { label: 'System Admin', department: 'Platform administration', email: 'admin@nammaoorfix.gov.in', password: 'Admin123', accent: 'bg-violet-50 text-violet-900 border-violet-200', initials: 'A' },
 ];
 
 export default function Login() {
@@ -117,13 +117,13 @@ export default function Login() {
                     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/80 text-xs font-bold">{account.initials}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold">{account.label}</span>
-                      <span className="block truncate text-xs opacity-75">{account.department}</span>
+                      <span className="block truncate text-xs text-slate-700">{account.department}</span>
                     </span>
-                    <span aria-hidden="true" className="text-sm opacity-50 transition group-hover:translate-x-0.5">→</span>
+                    <span aria-hidden="true" className="text-sm text-slate-700 transition group-hover:translate-x-0.5">→</span>
                   </button>
                 ))}
               </div>
-              <p className="mt-3 text-center text-xs text-slate-400">Demo accounts are for previewing the citizen, department, and admin workflows.</p>
+              <p className="mt-3 text-center text-xs text-slate-600">Demo accounts are for previewing the citizen, department, and admin workflows.</p>
             </div>
           </div>
         </section>
