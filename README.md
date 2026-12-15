@@ -28,7 +28,7 @@
 
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, React Router v7, Axios, Leaflet / React Leaflet
 - **Backend:** Node.js, Express 5, MongoDB & Mongoose, JWT (`jsonwebtoken`), `bcryptjs`, `multer` (memory storage), `ml-kmeans`
-- **Testing:** Playwright (`@playwright/test`) E2E tests
+- **Testing:** Playwright (`@playwright/test`) — 4 UI flow tests against `vite preview` (mocked API & map routes)
 - **Deployment:** Vercel (Static Edge CDN + Serverless Express API via `vercel.json` and `api/index.js`)
 
 ---
@@ -40,11 +40,13 @@ NammaOorFix/
 ├── api/
 │   └── index.js                # Vercel serverless Express entrypoint
 ├── client/
+│   ├── public/
+│   │   └── favicon.ico
 │   ├── src/
 │   │   ├── Components/         # Navbar, HotspotMap, IssueCard, ProtectedRoute, etc.
 │   │   ├── Pages/              # Login, Register, ReportIssue, MyIssues, OfficerDashboard, AdminDashboard, etc.
 │   │   ├── context/            # AuthContext & role routing helpers
-│   │   ├── services/           # Axios client & base URL rewrite
+│   │   ├── services/           # Axios client, base URL rewrite & query cache
 │   │   ├── types/              # Shared TypeScript interfaces
 │   │   └── utils/              # Leaflet setup & issue formatting helpers
 │   ├── tsconfig.json
@@ -52,6 +54,8 @@ NammaOorFix/
 ├── server/
 │   ├── models/                 # Mongoose schemas (User, Issue, Ward)
 │   ├── seed_comprehensive.js   # Seeds Madurai wards, demo accounts, and realistic issues
+│   ├── seed_demo_accounts.js   # Upserts demo citizen, officer, and admin accounts
+│   ├── seed_demo_issues.js     # Upserts sample civic reports and official replies
 │   └── server.js               # Express API & production static server
 ├── Datasets/
 │   └── madurai_comprehensive_location_lookup_SAFE.csv
@@ -110,12 +114,20 @@ Copy the example files before running locally:
    npm run dev --prefix client
    ```
 
-4. **TypeScript check, production build & Playwright E2E tests**
+4. **TypeScript check, production build & Playwright UI flow tests**
    ```bash
    npm run typecheck --prefix client
    npm run build --prefix client
    npm run test:e2e
    ```
+
+---
+
+## Verification & Quality Audits
+
+- **TypeScript & Build:** `tsc -b && vite build` passes cleanly with route-level `React.lazy` code splitting and manual vendor chunking (`react-vendor`, `map-vendor`).
+- **Playwright UI Flow Tests (`npm run test:e2e`):** 4 tests running against `vite preview` with mocked API and map routes covering unauthenticated redirects, role-based navigation & route guards (Citizen, Officer, Admin), citizen issue creation with map pin and image upload + comments, and officer department/status/urgency filters + K-Means hotspot clustering map + status updates.
+- **Lighthouse (Live Login Page — `https://nammaoorfix.vercel.app/login`):** `80` Performance (`1.5s` FCP, `1.5s` LCP, `0` CLS), `100` Accessibility, `100` Best Practices, `100` SEO.
 
 ---
 
